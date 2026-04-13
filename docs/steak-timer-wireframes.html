@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steak Timer — Watch Wireframes</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --panel: #161616;
+    --card: #1e1e1e;
+    --border: #2a2a2a;
+    --accent: #e8622a;
+    --accent2: #f0a500;
+    --text: #f0ede8;
+    --muted: #666;
+    --green: #4caf7d;
+    --watch-bg: #111;
+    --watch-border: #333;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    padding: 48px 32px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 52px;
+  }
+
+  .flow-label {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    padding-left: 4px;
+    border-left: 2px solid var(--accent);
+    padding-left: 10px;
+  }
+
+  .screens-row {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .screen-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* Watch shell */
+  .watch {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: #0a0a0a;
+    border: 6px solid #2a2a2a;
+    box-shadow:
+      0 0 0 2px #111,
+      0 0 0 4px #1e1e1e,
+      0 12px 40px rgba(0,0,0,0.8),
+      inset 0 1px 0 rgba(255,255,255,0.05);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  /* Side buttons */
+  .watch::before {
+    content: '';
+    position: absolute;
+    right: -12px;
+    top: 38px;
+    width: 8px;
+    height: 22px;
+    background: #2a2a2a;
+    border-radius: 2px;
+    box-shadow: 0 28px 0 #2a2a2a;
+  }
+
+  /* Bezel ring */
+  .watch-bezel {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 2px solid #222;
+    pointer-events: none;
+  }
+
+  .watch-screen {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* Screen label */
+  .screen-name {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .screen-desc {
+    font-size: 0.62rem;
+    color: #444;
+    text-align: center;
+    max-width: 140px;
+    line-height: 1.5;
+  }
+
+  /* Arrow between screens */
+  .arrow {
+    display: flex;
+    align-items: center;
+    padding-top: 60px;
+    color: var(--muted);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  /* ============ SCREEN DESIGNS ============ */
+
+  /* 1. Home / Launch */
+  .s-home {
+    background: #0f0f0f;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .s-home .icon { font-size: 2.2rem; }
+  .s-home .title { font-size: 0.65rem; letter-spacing: 2px; color: #888; text-transform: uppercase; }
+  .s-home .hint { font-size: 0.5rem; color: #444; margin-top: 4px; }
+
+  /* 2. Thickness select */
+  .s-thickness {
+    background: #0f0f0f;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .s-thickness .label { font-size: 0.5rem; color: #555; letter-spacing: 2px; text-transform: uppercase; }
+  .s-thickness .value { font-size: 2rem; font-weight: 500; color: var(--accent2); line-height: 1; }
+  .s-thickness .unit { font-size: 0.6rem; color: #666; }
+  .s-thickness .nav-hint {
+    font-size: 0.45rem; color: #444; margin-top: 6px;
+    display: flex; gap: 6px; align-items: center;
+  }
+  .bezel-icon { 
+    width: 16px; height: 16px; border-radius: 50%; 
+    border: 1.5px solid #444; display: inline-flex; 
+    align-items: center; justify-content: center;
+    font-size: 8px; color: #555;
+  }
+  .dot-row { display: flex; gap: 3px; margin-top: 4px; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: #333; }
+  .dot.active { background: var(--accent2); }
+
+  /* 3. Doneness select */
+  .s-doneness {
+    background: #0f0f0f;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .s-doneness .label { font-size: 0.5rem; color: #555; letter-spacing: 2px; text-transform: uppercase; }
+  .doneness-bar {
+    display: flex;
+    gap: 2px;
+    margin: 4px 0;
+  }
+  .d-seg {
+    width: 14px; height: 8px; border-radius: 2px;
+    opacity: 0.3;
+  }
+  .d-seg.active { opacity: 1; }
+  .s-doneness .d-name { font-size: 0.75rem; color: var(--text); font-weight: 500; margin-top: 2px; }
+  .s-doneness .d-temp { font-size: 0.5rem; color: #666; }
+
+  /* 4. Ready screen */
+  .s-ready {
+    background: radial-gradient(circle at center, #1a0f00 0%, #0a0a0a 100%);
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px;
+  }
+  .s-ready .summary { font-size: 0.42rem; color: #555; letter-spacing: 1px; text-transform: uppercase; }
+  .s-ready .steak-icon { font-size: 1.1rem; line-height: 1; }
+  .s-ready .detail { font-size: 0.48rem; color: #888; text-align: center; line-height: 1.5; }
+  .s-ready .btn {
+    margin-top: 3px;
+    background: var(--accent);
+    color: white;
+    font-size: 0.42rem;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* 5. Cooking Side 1 */
+  .s-cooking {
+    background: #080808;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    position: relative;
+  }
+  .s-cooking .side-badge {
+    font-size: 0.45rem; color: #555; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .s-cooking .countdown {
+    font-size: 2rem; font-weight: 500;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .s-cooking .until { font-size: 0.45rem; color: #555; text-transform: uppercase; letter-spacing: 1px; }
+  .progress-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent) 65%, transparent 65%);
+    opacity: 0.12;
+  }
+
+  /* 6. Flip alert */
+  .s-flip {
+    background: radial-gradient(circle, #1f0a00 0%, #0a0500 100%);
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    animation: pulse-glow 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: inset 0 0 20px rgba(232,98,42,0.1); }
+    50% { box-shadow: inset 0 0 30px rgba(232,98,42,0.25); }
+  }
+  .s-flip .flip-icon { font-size: 1.3rem; line-height: 1; }
+  .s-flip .flip-text { font-size: 0.85rem; font-weight: 500; color: var(--accent); letter-spacing: 1px; }
+  .s-flip .gesture-hint {
+    font-size: 0.5rem; color: #999; text-align: center;
+    display: flex; align-items: center; gap: 4px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid #333;
+    border-radius: 20px;
+    padding: 2px 7px;
+    margin-top: 2px;
+  }
+  .pinch-icon {
+    font-size: 10px;
+  }
+
+  /* 7. Done */
+  .s-done {
+    background: radial-gradient(circle, #001a08 0%, #050f07 100%);
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .s-done .done-icon { font-size: 1.8rem; }
+  .s-done .done-text { font-size: 0.85rem; font-weight: 500; color: var(--green); }
+  .s-done .rest { font-size: 0.5rem; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+  .s-done .rest-count { font-size: 1rem; color: #888; }
+
+  /* 8. Summary */
+  .s-summary {
+    background: #080808;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 12px 14px;
+    gap: 5px;
+  }
+  .s-summary .sum-title { font-size: 0.45rem; color: #555; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2px; }
+  .sum-row { display: flex; justify-content: space-between; width: 100%; }
+  .sum-key { font-size: 0.5rem; color: #555; }
+  .sum-val { font-size: 0.5rem; color: var(--text); }
+  .sum-divider { width: 100%; height: 1px; background: #1e1e1e; }
+
+  /* Legend */
+  .legend {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-top: 12px;
+  }
+  .legend h3 {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .legend-item { display: flex; align-items: flex-start; gap: 10px; }
+  .legend-icon {
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .legend-text { font-size: 0.58rem; color: #777; line-height: 1.5; }
+  .legend-text strong { color: var(--text); display: block; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+
+<h1>🥩 Steak Timer</h1>
+<p class="subtitle">Galaxy Watch · Screen Wireframes</p>
+
+<!-- ROW 1: SETUP -->
+<p class="flow-label">01 — Setup Flow</p>
+<div class="screens-row">
+
+  <!-- Home -->
+  <div class="screen-wrap">
+    <div class="watch">
+      <div class="watch-bezel"></div>
+      <div class="watch-screen">
+        <div class="s-home">
+          <div class="icon">🥩</div>
+          <div class="title">Steak Timer</div>
+          <div class="hint">knock twice to start</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-name">Home</div>
+    <div class="screen-desc">Knock-knock gesture launches app</div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- Thickness -->
+  <div class="screen-wrap">
+    <div class="watch">
+      <div class="watch-bezel"></div>
+      <div class="watch-screen">
+        <div class="s-thickness">
+          <div class="label">Thickness</div>
+          <div class="value">2.5</div>
+          <div class="unit">cm</div>
+          <div class="dot-row">
+            <div class="dot"></div>
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+          <div class="nav-hint">
+            <div class="bezel-icon">↻</div>
+            rotate bezel
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-name">Thickness</div>
+    <div class="screen-desc">Bezel to scroll, top button to confirm</div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- Doneness -->
+  <div class="screen-wrap">
+    <div class="watch">
+      <div class="watch-bezel"></div>
+      <div class="watch-screen">
+        <div class="s-doneness">
+          <div class="label">Doneness</div>
+          <div class="doneness-bar">
+            <div class="d-seg active" style="background:#c0392b"></div>
+            <div class="d-seg active" style="background:#e74c3c"></div>
+            <div class="d-seg active" style="background:#e8622a"></div>
+            <div class="d-seg" style="background:#f0a500"></div>
+            <div class="d-seg" style="background:#f5d060"></div>
+          </div>
+          <div class="d-name">Medium Rare</div>
+          <div class="d-temp">57°C / 135°F</div>
+          <div class="nav-hint" style="font-size:0.45rem; color:#444; margin-top:4px; display:flex; gap:6px; align-items:center;">
+            <div class="bezel-icon">↻</div>
+            rotate bezel
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-name">Doneness</div>
+    <div class="screen-desc">Bezel to scroll, color bar gives visual feedback</div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- Ready -->
+  <div class="screen-wrap">
+    <div class="watch">
+      <div class="watch-bezel"></div>
+      <div class="watch-screen">
+        <div class="s-ready">
+          <div class="summary">ready to cook</div>
+          <div class="steak-icon">🔥</div>
+          <div class="detail">2.5cm thick<br>Medium Rare<br>~7 min total</div>
+          <div class="btn">▶ START</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-name">Ready</div>
+    <div class="screen-desc">Summary + top button to begin</div>
+  </div>
+
+</div>
+
+<!-- ROW 2: COOKING -->
+<p class="flow-label">02 — Cooking Flow</p>
+<div class="screens-row">
+
+  <!-- Cooking Side 1 -->
+  <div class="screen-wrap">
+    <div class="watch">
+      <div class="watch-bezel"></div>
+      <div class="watch-screen">
+        <div class="s-cooking">
+          <div class="progress-ring"></div>
+          <div class="side-badge">Side 1</div>
+          <div class="countdown">3:24</div>
+          <div class="until">until flip</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-name">Cooking — Side 1</div>
+    <div class="screen-desc">Ring shows progress toward flip</div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- Flip Alert -->
+  <div class="screen-wrap">
+    <div class="watch">
+      <div class="watch-bezel"></div>
+      <div class="watch-screen">
+        <div class="s-flip">
+          <div class="flip-icon">🔄</div>
+          <div class="flip-text">FLIP NOW</div>
+          <div class="gesture-hint">
+            <div class="pinch-icon">🤌</div>
+            double pinch to confirm
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-name">Flip Alert</div>
+    <div class="screen-desc">Vibration + sound. Double pinch to confirm — no touch needed</div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- Cooking Side 2 -->
+  <div class="screen-wrap">
+    <div class="watch">
+      <div class="watch-bezel"></div>
+      <div class="watch-screen">
+        <div class="s-cooking">
+          <div class="progress-ring" style="background: conic-gradient(var(--accent2) 30%, transparent 30%);"></div>
+          <div class="side-badge">Side 2</div>
+          <div class="countdown">2:48</div>
+          <div class="until">until done</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-name">Cooking — Side 2</div>
+    <div class="screen-desc">Orange accent distinguishes second side</div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- Done -->
+  <div class="screen-wrap">
+    <div class="watch">
+      <div class="watch-bezel"></div>
+      <div class="watch-screen">
+        <div class="s-done">
+          <div class="done-icon">✅</div>
+          <div class="done-text">DONE!</div>
+          <div class="rest">rest timer</div>
+          <div class="rest-count">2:00</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-name">Done + Rest</div>
+    <div class="screen-desc">Rest timer auto-starts. Shake to dismiss when ready</div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- Summary -->
+  <div class="screen-wrap">
+    <div class="watch">
+      <div class="watch-bezel"></div>
+      <div class="watch-screen">
+        <div class="s-summary">
+          <div class="sum-title">Cook Summary</div>
+          <div class="sum-divider"></div>
+          <div class="sum-row"><span class="sum-key">Thickness</span><span class="sum-val">2.5cm</span></div>
+          <div class="sum-row"><span class="sum-key">Doneness</span><span class="sum-val">Med Rare</span></div>
+          <div class="sum-row"><span class="sum-key">Side 1</span><span class="sum-val">3:30</span></div>
+          <div class="sum-row"><span class="sum-key">Side 2</span><span class="sum-val">3:00</span></div>
+          <div class="sum-divider"></div>
+          <div class="sum-row"><span class="sum-key">Total</span><span class="sum-val" style="color:var(--accent2)">6:30</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-name">Summary</div>
+    <div class="screen-desc">Swipe left anytime to see cook log</div>
+  </div>
+
+</div>
+
+<!-- Legend -->
+<div class="legend">
+  <h3>Interaction Legend</h3>
+  <div class="legend-grid">
+    <div class="legend-item">
+      <div class="legend-icon">↻</div>
+      <div class="legend-text"><strong>Bezel Rotation</strong>Scroll through thickness & doneness options</div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-icon">🔘</div>
+      <div class="legend-text"><strong>Top Button</strong>Confirm selections, start timer, pause</div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-icon">🔘</div>
+      <div class="legend-text"><strong>Bottom Button</strong>Go back, cancel, long-press to reset</div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-icon">🤌</div>
+      <div class="legend-text"><strong>Double Pinch</strong>Confirm flip alert — no screen touch needed</div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-icon">✊</div>
+      <div class="legend-text"><strong>Shake / Wrist flick</strong>Snooze or dismiss done alert</div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-icon">👊</div>
+      <div class="legend-text"><strong>Knock-knock</strong>Launch app from watch face</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
