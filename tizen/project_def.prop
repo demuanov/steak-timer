@@ -1,0 +1,5 @@
+APPNAME = runner
+type = app
+profile = wearable-5.5
+# This file is used by Tizen Studio. flutter-tizen generates the actual build.
+

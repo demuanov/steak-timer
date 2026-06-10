@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<manifest xmlns="http://tizen.org/ns/packages"
+          api-version="5.5"
+          package="com.example.steaktimer"
+          version="0.1.0">
+
+  <!-- Targets Galaxy Watch 4/5/6 (Wear OS with Tizen layer) and earlier Tizen wearables -->
+  <profile name="wearable"/>
+
+  <ui-application
+      appid="com.example.steaktimer"
+      exec="runner"
+      multiple="false"
+      nodisplay="false"
+      taskmanage="true"
+      type="capp"
+      launch_mode="single">
+    <label>Steak Timer</label>
+    <icon>runner.png</icon>
+    <!-- Marks this as a native wearable app visible on the watch face launcher -->
+    <metadata key="http://developer.samsung.com/tizen/metadata/wearable_app" value="true"/>
+  </ui-application>
+
+  <privileges>
+    <!-- Required for background timer operation -->
+    <privilege>http://tizen.org/privilege/alarm.set</privilege>
+    <privilege>http://tizen.org/privilege/appmanager.launch</privilege>
+  </privileges>
+
+</manifest>
+
